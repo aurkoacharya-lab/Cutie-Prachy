@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Barbie Prachy ❤️</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            border: 5px solid #ff4d6d;
+        }
+
+        h1 {
+            color: #ff007f; /* Barbie Pink */
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px #fff;
+        }
+
+        h2 {
+            color: #ff4d6d;
+            font-size: 1.5rem;
+            margin-top: 0;
+        }
+
+        .buttons {
+            margin-top: 40px;
+            height: 80px;
+            position: relative;
+        }
+
+        button {
+            font-size: 1.4rem;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff007f;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 0, 127, 0.4);
+        }
+
+        #noBtn {
+            background-color: #fff;
+            color: #ff007f;
+            border: 2px solid #ff007f;
+            position: absolute;
+        }
+
+        .gif-container img {
+            width: 180px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp3ZzZ4bmZ6YnZ6ZzZ4bmZ6YnZ6ZzZ4bmZ6YnZ6ZzZ4bmZ6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJLufpNwSULPk77/giphy.gif" alt="Hearts">
+        </div>
+
+        <h2>Hi Barbie Prachy!</h2>
+        <h1 id="question">Will u be my valentine Prachy? ❤️</h1>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+
+        function moveButton() {
+            // Play "Baby" when she tries to hit No
+            music.play();
+            
+            const btn = document.getElementById('noBtn');
+            // Randomly move within the viewport
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            music.play();
+            const card = document.querySelector('.card');
+            card.innerHTML = `
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp3ZzZ4bmZ6YnZ6ZzZ4bmZ6YnZ6ZzZ4bmZ6YnZ6ZzZ4bmZ6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lH4ADRtAYnGsLe/giphy.gif" width="200">
+                <h1 style="color: #ff007f;">Yay! I'm like Baby, Baby, Baby, OHHH! 😍</h1>
+                <p style="font-size: 1.5rem; color: #ff4d6d;">See you soon, Prachy!</p>
+            `;
+            
+            // Falling Heart Effect
+            setInterval(createHeart, 200);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💖';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-20px';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.animation = 'fall 3s linear forwards';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+    </script>
+
+    <style>
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</body>
+  </html>
